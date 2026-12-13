@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechWorld - Electronics & Gadgets. Smartphones, laptops, audio, wearables and accessories.">
+  <title>TechWorld - Electronics & Gadgets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="topbar">🚚 Free shipping on orders above ₹999 &nbsp;·&nbsp; Use code <b>TECH10</b> for 10% off</div>
+
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#/home" class="logo" aria-label="TechWorld home">💻 Tech<span>World</span></a>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#/home" data-nav="home">Home</a>
+        <div class="dropdown">
+          <a href="#/shop" data-nav="shop" class="dropdown-toggle">Shop ▾</a>
+          <div class="dropdown-menu">
+            <a href="#/shop" data-nav="shop">All Products</a>
+            <a href="#/shop?cat=phones" data-nav="cat-phones">📱 Smartphones</a>
+            <a href="#/shop?cat=laptops" data-nav="cat-laptops">💻 Laptops &amp; Tablets</a>
+            <a href="#/shop?cat=audio" data-nav="cat-audio">🎧 Audio &amp; Wearables</a>
+            <a href="#/shop?cat=accessories" data-nav="cat-accessories">🔌 Accessories</a>
+          </div>
+        </div>
+        <a href="#/about" data-nav="about">About Us</a>
+        <a href="#/contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <form class="search" id="searchForm" role="search">
+        <label for="searchInput" class="sr-only">Search products</label>
+        <input type="search" id="searchInput" placeholder="Search phones, laptops, headphones…" autocomplete="off">
+        <button type="submit" aria-label="Search">🔍</button>
+      </form>
+
+      <div class="header-actions">
+        <a href="#/wishlist" class="icon-btn" aria-label="Wishlist">♥<span class="badge-count" id="wishCount">0</span></a>
+        <a href="#/account" class="icon-btn account-btn" id="accountLink" aria-label="Account">👤 <span id="accountLabel">Login</span></a>
+        <a href="#/cart" class="icon-btn" aria-label="Shopping cart">🛒<span class="badge-count" id="cartCount">0</span></a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HOME ================= -->
+    <section class="page" id="page-home" hidden>
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <span class="eyebrow">New arrivals 2026</span>
+            <h1>Next-gen gadgets,<br><span>unbeatable prices.</span></h1>
+            <p>Discover the latest smartphones, laptops, audio gear and smart wearables - all in one place, delivered to your door.</p>
+            <div class="hero-cta">
+              <a href="#/shop" class="btn btn-primary btn-lg">Shop Now</a>
+              <a href="#/shop?cat=phones" class="btn btn-ghost btn-lg">Browse Phones</a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="float f1">📱</div>
+            <div class="float f2">💻</div>
+            <div class="float f3">🎧</div>
+            <div class="float f4">⌚</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="perks">
+          <li><span>🚚</span><div><b>Free Shipping</b><small>On orders over ₹999</small></div></li>
+          <li><span>🔒</span><div><b>Secure Checkout</b><small>Simulated payments</small></div></li>
+          <li><span>↩️</span><div><b>Easy Returns</b><small>7-day return window</small></div></li>
+          <li><span>🛠️</span><div><b>Warranty</b><small>Brand warranty on all items</small></div></li>
+        </ul>
+
+        <div class="section-head"><h2>Shop by Category</h2><a href="#/shop" class="link">View all →</a></div>
+        <div class="cat-grid">
+          <a class="cat-card cat-phones" href="#/shop?cat=phones"><span class="ci">📱</span><h3>Smartphones</h3><p>iPhone, Galaxy, Pixel &amp; more</p></a>
+          <a class="cat-card cat-laptops" href="#/shop?cat=laptops"><span class="ci">💻</span><h3>Laptops &amp; Tablets</h3><p>MacBook, XPS, Spectre, iPad</p></a>
+          <a class="cat-card cat-audio" href="#/shop?cat=audio"><span class="ci">🎧</span><h3>Audio &amp; Wearables</h3><p>Headphones, watches, speakers</p></a>
+          <a class="cat-card cat-accessories" href="#/shop?cat=accessories"><span class="ci">🔌</span><h3>Accessories</h3><p>Chargers, cases, power banks</p></a>
+        </div>
+
+        <div class="section-head"><h2>Featured Products</h2><a href="#/shop" class="link">See more →</a></div>
+        <div class="grid" id="featuredGrid"></div>
+
+        <div class="deal-banner">
+          <div>
+            <span class="eyebrow">Limited time</span>
+            <h2>Today's Hot Deals</h2>
+            <p>Biggest price drops on top gadgets. Apply <b>TECH10</b> at cart for an extra 10% off.</p>
+          </div>
+        </div>
+        <div class="grid" id="dealsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= PRODUCT LISTING ================= -->
+    <section class="page" id="page-shop" hidden>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/home">Home</a> / <span id="shopCrumb">Shop</span></nav>
+        <div class="shop-head">
+          <h1 id="shopTitle">All Products</h1>
+          <button class="btn btn-outline filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filters">☰ Filters</button>
+        </div>
+        <div class="shop-layout">
+          <aside class="filters" id="filters" aria-label="Product filters">
+            <div class="f-group">
+              <label for="fCategory">Category</label>
+              <select id="fCategory">
+                <option value="">All categories</option>
+                <option value="phones">Smartphones</option>
+                <option value="laptops">Laptops &amp; Tablets</option>
+                <option value="audio">Audio &amp; Wearables</option>
+                <option value="accessories">Accessories</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <span class="f-label">Brand</span>
+              <div id="brandFilters" class="checks"></div>
+            </div>
+            <div class="f-group">
+              <label for="fPrice">Max price: <b id="fPriceVal"></b></label>
+              <input type="range" id="fPrice" min="500" max="150000" step="500" value="150000">
+            </div>
+            <div class="f-group">
+              <label for="fRating">Minimum rating</label>
+              <select id="fRating">
+                <option value="0">Any rating</option>
+                <option value="4.5">4.5★ &amp; up</option>
+                <option value="4">4★ &amp; up</option>
+                <option value="3.5">3.5★ &amp; up</option>
+              </select>
+            </div>
+            <button class="btn btn-outline btn-block" id="fClear" type="button">Clear filters</button>
+          </aside>
+
+          <div class="shop-main">
+            <div class="toolbar">
+              <p id="resultCount" aria-live="polite"></p>
+              <div class="sort">
+                <label for="sortSelect">Sort by</label>
+                <select id="sortSelect">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating">Top Rated</option>
+                  <option value="discount">Biggest Discount</option>
+                  <option value="name">Name A–Z</option>
+                </select>
+              </div>
+            </div>
+            <div id="activeQuery"></div>
+            <div class="grid" id="productGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRODUCT DETAIL ================= -->
+    <section class="page" id="page-product" hidden>
+      <div class="container">
+        <div id="productDetail"></div>
+        <div id="reviewsBox"></div>
+        <div class="section-head"><h2>Related Products</h2></div>
+        <div class="grid" id="relatedGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= WISHLIST ================= -->
+    <section class="page" id="page-wishlist" hidden>
+      <div class="container">
+        <h1 class="page-title">My Wishlist</h1>
+        <div id="wishContent"></div>
+      </div>
+    </section>
+
+    <!-- ================= CART ================= -->
+    <section class="page" id="page-cart" hidden>
+      <div class="container">
+        <h1 class="page-title">Shopping Cart</h1>
+        <div id="cartContent"></div>
+      </div>
+    </section>
+
+    <!-- ================= CHECKOUT ================= -->
+    <section class="page" id="page-checkout" hidden>
+      <div class="container">
+        <h1 class="page-title">Checkout</h1>
+        <div id="checkoutContent"></div>
+      </div>
+    </section>
+
+    <!-- ================= ORDER SUCCESS ================= -->
+    <section class="page" id="page-success" hidden>
+      <div class="container narrow" id="successContent"></div>
+    </section>
+
+    <!-- ================= USER ACCOUNT ================= -->
+    <section class="page" id="page-account" hidden>
+      <div class="container">
+        <h1 class="page-title">My Account</h1>
+        <div id="accountContent"></div>
+      </div>
+    </section>
+
+    <!-- ================= LOGIN / REGISTER ================= -->
+    <section class="page" id="page-auth" hidden>
+      <div class="container narrow">
+        <div class="auth-card">
+          <div class="tabs" role="tablist">
+            <button role="tab" class="tab" id="tabLogin" data-action="auth-tab" data-tab="login">Login</button>
+            <button role="tab" class="tab" id="tabRegister" data-action="auth-tab" data-tab="register">Register</button>
+          </div>
+
+          <form id="loginForm" class="form" novalidate>
+            <h2>Welcome back</h2>
+            <div class="field"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="email" required></div>
+            <div class="field"><label for="loginPass">Password</label><input type="password" id="loginPass" autocomplete="current-password" required></div>
+            <p class="form-msg" id="loginMsg" role="alert"></p>
+            <button class="btn btn-primary btn-block" type="submit">Login</button>
+            <p class="hint">Demo account: <b>demo@techworld.com</b> / <b>demo123</b><br>Simulated login - accounts are stored only in your browser.</p>
+          </form>
+
+          <form id="registerForm" class="form" novalidate hidden>
+            <h2>Create your account</h2>
+            <div class="field"><label for="regName">Full name</label><input type="text" id="regName" autocomplete="name" required></div>
+            <div class="field"><label for="regEmail">Email</label><input type="email" id="regEmail" autocomplete="email" required></div>
+            <div class="field"><label for="regPhone">Mobile number</label><input type="tel" id="regPhone" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel"></div>
+            <div class="field"><label for="regPass">Password (min 6 characters)</label><input type="password" id="regPass" autocomplete="new-password" required></div>
+            <div class="field"><label for="regPass2">Confirm password</label><input type="password" id="regPass2" autocomplete="new-password" required></div>
+            <p class="form-msg" id="registerMsg" role="alert"></p>
+            <button class="btn btn-primary btn-block" type="submit">Create account</button>
+            <p class="hint">Demo only - please don't reuse a real password.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT US ================= -->
+    <section class="page" id="page-about" hidden>
+      <div class="page-hero"><div class="container"><h1>About TechWorld</h1><p>Making the latest technology accessible to everyone.</p></div></div>
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <h2>Our Story</h2>
+            <p>TechWorld started with a simple idea: buying electronics should be exciting, not confusing. We bring together the best smartphones, laptops, audio gear and accessories, with honest specs and fair prices.</p>
+            <p>From first-time buyers to seasoned tech enthusiasts, our curated catalogue helps you pick the right device with confidence.</p>
+          </div>
+          <div>
+            <h2>Our Mission</h2>
+            <p>To make great technology easy to find, easy to compare and easy to buy - backed by friendly support before and after you order.</p>
+            <ul class="ticks">
+              <li>Genuine products from trusted brands</li>
+              <li>Transparent pricing, no hidden charges</li>
+              <li>Fast, reliable delivery</li>
+              <li>Helpful customer support</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div><b>25+</b><span>Products</span></div>
+          <div><b>15+</b><span>Brands</span></div>
+          <div><b>4.5★</b><span>Avg. rating</span></div>
+          <div><b>24×7</b><span>Support</span></div>
+        </div>
+
+        <h2 class="center">Meet the Team</h2>
+        <div class="team">
+          <div class="member"><div class="avatar">👩‍💼</div><h3>Ananya Rao</h3><p>Founder &amp; CEO</p></div>
+          <div class="member"><div class="avatar">👨‍💻</div><h3>Vikram Iyer</h3><p>Head of Technology</p></div>
+          <div class="member"><div class="avatar">👩‍🔧</div><h3>Meera Nair</h3><p>Product Curator</p></div>
+          <div class="member"><div class="avatar">🧑‍🎧</div><h3>Rohan Das</h3><p>Customer Happiness</p></div>
+        </div>
+        <p class="hint center">TechWorld is a demo project. Team members and details are fictional.</p>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT US ================= -->
+    <section class="page" id="page-contact" hidden>
+      <div class="page-hero"><div class="container"><h1>Contact Us</h1><p>Questions about an order or a product? We're here to help.</p></div></div>
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info">
+            <h2>Get in touch</h2>
+            <ul>
+              <li><span>📍</span><div><b>Location</b><br>TechWorld Experience Store<br>Chennai, Tamil Nadu, India</div></li>
+              <li><span>📞</span><div><b>Phone</b><br><a href="tel:+919876543210">+91 98765 43210</a></div></li>
+              <li><span>✉️</span><div><b>Email</b><br><a href="mailto:support@techworld.example">support@techworld.example</a></div></li>
+              <li><span>🕘</span><div><b>Hours</b><br>Mon–Sat, 9:00 AM – 8:00 PM</div></li>
+            </ul>
+          </div>
+          <form id="contactForm" class="form card-form" novalidate>
+            <h2>Send us a message</h2>
+            <div class="field"><label for="cName">Your name</label><input type="text" id="cName" required></div>
+            <div class="field"><label for="cEmail">Email</label><input type="email" id="cEmail" required></div>
+            <div class="field"><label for="cSubject">Subject</label>
+              <select id="cSubject">
+                <option>Order enquiry</option><option>Product question</option><option>Returns &amp; refunds</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label for="cMessage">Message</label><textarea id="cMessage" rows="5" required></textarea></div>
+            <p class="form-msg" id="contactMsg" role="alert"></p>
+            <button class="btn btn-primary" type="submit">Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#/home" class="logo logo-light">💻 Tech<span>World</span></a>
+        <p>Your one-stop shop for smartphones, laptops, audio and accessories.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#/shop?cat=phones">Smartphones</a>
+        <a href="#/shop?cat=laptops">Laptops &amp; Tablets</a>
+        <a href="#/shop?cat=audio">Audio &amp; Wearables</a>
+        <a href="#/shop?cat=accessories">Accessories</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#/about">About Us</a>
+        <a href="#/contact">Contact</a>
+        <a href="#/account">My Account</a>
+        <a href="#/cart">Cart</a>
+      </div>
+      <div>
+        <h4>Note</h4>
+        <p class="small">Demo e-commerce project built for the Data Alcott Systems web development internship. No real orders or payments are processed.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> TechWorld. All rights reserved.</div>
+  </footer>
+
+  <!-- Toasts & payment overlay -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="overlay" id="payOverlay" hidden>
+    <div class="overlay-box"><div class="spinner"></div><p id="payMsg">Processing payment…</p></div>
+  </div>
+
+  <noscript><p style="padding:2rem;text-align:center">Please enable JavaScript to use TechWorld.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
